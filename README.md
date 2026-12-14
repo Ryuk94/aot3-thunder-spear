@@ -20,8 +20,8 @@ Out of the box under Proton and `vkd3d-proton`, Attack on Titan 3 has a nasty mi
 1. **Black character silhouettes, missing rooms/hair, slowing load times, and exit hangs**
    In `AOT3.exe+0xba8be0..0xba8e4b`, Koei Tecmo's streaming thread has a D3D12 Copy-Queue spin-wait bug. While waiting on a render fence before uploading textures and meshlets, it loops firing roughly 416,000 empty `pCopyQueue->Signal(fence, ++val)` calls per second with zero GPU commands in between. Under `vkd3d-proton`, every `Signal()` appends to an internal queue array that `vkd3d_queue` drains from index 0 with `memmove`. Once the queue backs up, CPU cache thrashing stalls asset uploads (causing black silhouettes, missing room geometry, and invisible hair choices in the character creator), makes loading screens slower the longer you play, and hangs the process when quitting.
 
-2. **~26 FPS CPU bottleneck on NVIDIA GPUs with Resizable BAR**
-   By default, `vkd3d-proton` puts Katana Engine's `D3D12_HEAP_TYPE_UPLOAD` ring (`TS_BINDLESS_UP`) into uncached PCIe BAR1 memory (`upload_hvv`). On NVIDIA drivers this pegs `vkd3d_queue` near 97% CPU and drops the game into the mid-20s FPS.
+2. **Inconsistent framerates, rough 1% lows, and NVIDIA ReBAR `upload_hvv` pitfalls**
+   Depending on the scene and streaming load, stock Proton framerates bounce around (often hovering between 60 and ~100 FPS with 1% lows dropping into the 30 to 58 FPS range during asset loads). On top of that, enabling `upload_hvv` on NVIDIA GPUs with Resizable BAR puts Katana Engine's `D3D12_HEAP_TYPE_UPLOAD` ring (`TS_BINDLESS_UP`) into uncached PCIe BAR1 memory and tanks `vkd3d_queue` performance, whereas AMD RADV with Smart Access Memory benefits from it.
 
 3. **Black main menu background and broken cutscenes**
    Proton's `winegstreamer` sets `MF_SA_D3D11_AWARE = FALSE` on VP9/WebM streams and outputs CPU buffers. `AOT3.exe+0xf15423` expects a D3D11 surface (`IID_IMFDXGIBuffer`) and has no CPU fallback, so it drops every video frame on the title screen (`TM00_01.webm`), story cutscenes, and skill previews.
@@ -38,12 +38,13 @@ Out of the box under Proton and `vkd3d-proton`, Attack on Titan 3 has a nasty mi
 
 Tested on CachyOS (Ryzen 5 5600X 6C/12T, RTX 5070 with ReBAR, Proton Experimental, Wayland), including a continuous 2 hour 12 minute gameplay session (866,490 frames) covering missions, cutscenes, and character creation:
 
-| Metric | Stock Linux / Proton | With Thunder Spear (`v2.3.1`) | Notes |
+| Metric | Stock / Unpatched Proton | With Thunder Spear (`v2.3.1`) | Notes |
 | :--- | :--- | :--- | :--- |
-| **Average FPS** | 26.3 FPS | **119.95 FPS** | Capped at 120 FPS (145+ FPS uncapped), ~4.5x increase |
-| **1% Low FPS** | 18 to 22 FPS | **118.08 FPS** | 8.34 ms avg / 8.47 ms P99 frametime |
+| **Gameplay FPS & Frame Pacing** | Variable (~60 to 104 FPS depending on scene/cap) | **119.95 FPS avg** | Locked 120 FPS cap (145+ FPS uncapped) |
+| **1% Low FPS (Stutter / Dips)** | ~30 to 58 FPS (with deeper streaming hitches) | **118.08 FPS** | 8.34 ms avg / 8.47 ms P99 across 866,490 frames |
 | **Cold Boot to Menu** | 23.49 s | **13.11 to 13.37 s** | ~43% faster startup |
-| **Copy-Queue `Signal()` Calls** | 405.6M Vulkan queue ops | **375.2M bypassed on CPU (92.5%)** | Fixes black silhouettes, missing models, and exit hangs |
+| **Long-Session Load Screens** | Degrades over time as `vkd3d_queue` backs up | **Stays fast across 2+ hr sessions** | Queue backlog kept bounded (`<= 192` items) |
+| **Copy-Queue `Signal()` Calls** | 405.6M Vulkan queue ops | **375.2M bypassed on CPU (92.5%)** | Fixes black silhouettes, missing models/hair, and exit hangs |
 | **Main Menu & Cutscenes** | Black screen | **22/22 videos working (12,146 frames)** | 0 bridge errors across 1080p and 540p WebM clips |
 | **Archive `ReadFile` Calls** | 3.52M Wine syscalls | **3.52M served from RAM (`24.1 GiB`)** | Handled via userspace `MapViewOfFile` (`memcpy`) |
 | **Engine Worker Threads** | 75% Task / 2T Proc / 6T PSO | **93% Task / 6-12T Proc / 12-16T PSO** | Scales automatically to your CPU core count |
@@ -74,7 +75,7 @@ Tested on CachyOS (Ryzen 5 5600X 6C/12T, RTX 5070 with ReBAR, Proton Experimenta
 Everything detects your hardware and Steam layout at runtime (no hardcoded paths or core counts):
 
 - **GPUs**:
-  - **NVIDIA (RTX 20/30/40/50)**: Sets `VKD3D_CONFIG=no_upload_hvv` to avoid the BAR1 CPU stall, enables NVAPI/DLSS, and supports `--dlss-fg`.
+  - **NVIDIA (RTX 20/30/40/50)**: Forces `VKD3D_CONFIG=no_upload_hvv` so DX12 upload heaps never hit uncached BAR1 memory, enables NVAPI/DLSS, and supports `--dlss-fg`.
   - **AMD (RDNA 2/3/4 & Steam Deck)**: Enables `RADV_PERFTEST=gpl` and keeps `upload_hvv` active when Smart Access Memory / ReBAR is available.
   - **Intel Arc**: Configures a 10 GiB Mesa shader cache and disables NVIDIA NGX stubs cleanly.
 - **CPUs**: AMD single-CCD and Dual-CCD X3D, Intel Hybrid P+E, and 4C/8T handhelds.
