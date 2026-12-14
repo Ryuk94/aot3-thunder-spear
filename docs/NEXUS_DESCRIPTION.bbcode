@@ -1,0 +1,68 @@
+[size=4][b]Disclaimer: This project is vibe-coded.[/b][/size]
+It was built iteratively with an AI coding agent while debugging real gameplay sessions on Linux using [font=Courier New]perf[/font], [font=Courier New]objdump[/font], Wine/Proton logs, and [font=Courier New]vkd3d-proton[/font] traces. Because you should never blindly trust a random DLL from the internet (especially an AI-assisted one), the full C++ source code is public on GitHub with zero precompiled binaries in the repo, every memory patch RVA and API hook is documented byte-for-byte, and GitHub Actions automatically verifies with [font=Courier New]objdump -p[/font] that the DLL imports zero networking libraries. Read the source or build it yourself with [font=Courier New]make[/font] if you prefer:
+[url=https://github.com/Ryuk94/aot3-thunder-spear]https://github.com/Ryuk94/aot3-thunder-spear[/url]
+
+[line]
+
+[size=5][b]What Thunder Spear Fixes on Linux & Steam Deck[/b][/size]
+
+Out of the box under Proton and [font=Courier New]vkd3d-proton[/font], Attack on Titan 3 has several engine bugs and Wine/DX12 translation issues that Proton launch options alone cannot fix:
+
+[list]
+[*][b]Fixes black character silhouettes, missing rooms/hair, slowing load screens, and exit hangs:[/b]
+In [font=Courier New]AOT3.exe+0xba8be0[/font], Koei Tecmo's streaming thread spins firing ~416,000 empty [font=Courier New]pCopyQueue->Signal()[/font] calls per second while waiting on render fences. Under [font=Courier New]vkd3d-proton[/font], that floods the internal submission array and stalls asset uploads over time. Thunder Spear intercepts redundant empty signals on the CPU (92.5% bypassed across 405.6M calls in a 2h 12m test) and keeps the queue bounded so textures, rooms, and Character Creator hair models load cleanly and the game exits without hanging.
+
+[*][b]Fixes the black main menu background and broken cutscenes / skill previews:[/b]
+Proton's [font=Courier New]winegstreamer[/font] outputs software VP9/WebM buffers, while [font=Courier New]AOT3.exe+0xf15423[/font] requires a D3D11 [font=Courier New]IMFDXGIBuffer[/font] surface and has no CPU fallback. Thunder Spear includes a CPU-to-D3D11 Media Foundation bridge that uploads decoded video frames onto the game's own D3D11 device (22/22 clips tested with 0 errors).
+
+[*][b]Consistent 120 FPS frame pacing & much stronger 1% lows:[/b]
+Eliminates the ~60 to 104 FPS swings and ~30 to 58 FPS 1% low dips seen in unpatched sessions (measured at 119.95 FPS avg / 118.08 FPS 1% low across 866,490 frames), boosts to 240 FPS during loading bursts so DX12 upload rings drain faster, and configures [font=Courier New]VKD3D_CONFIG=no_upload_hvv[/font] on NVIDIA GPUs (avoiding uncached BAR1 CPU stalls) or [font=Courier New]RADV_PERFTEST=gpl[/font] + SAM on AMD / Steam Deck.
+
+[*][b]~43% faster cold boot & zero Wine ReadFile syscall overhead:[/b]
+Cuts cold boot from 23.49s down to ~13.1-13.4s and serves 3.52M archive reads (24.1 GiB) straight from RAM using a 48 GiB userspace [font=Courier New]MapViewOfFile[/font] cache, an O(1) filename case resolver, and an optional native Linux page-cache prefetcher ([font=Courier New]aot3-io-daemon[/font]).
+
+[*][b]Multi-core Katana Engine thread unlocks:[/b]
+Applies 8 signature-checked in-memory patches ([font=Courier New]AOT3.exe[/font] on disk is never modified) raising [font=Courier New]KIDSTaskScheduler[/font] from 75% to 93%, [font=Courier New]PsoLoad[/font] from 6 up to 16 threads, and [font=Courier New]ProceduralInit[/font] from 2 up to 12 threads, paired with automatic CPU topology detection (AMD X3D Dual-CCD, Intel Hybrid P+E, standard SMT, and 4-core handhelds / Steam Deck).
+[/list]
+
+[line]
+
+[size=5][b]Requirements[/b][/size]
+You need one DLL/ASI loader ([font=Courier New]dinput8.dll[/font]) placed next to [font=Courier New]AOT3.exe[/font]:
+[list]
+[*][b]AOT3 Mod Loader[/b] (recommended, loads [font=Courier New]plugins/*.dll[/font] early before [font=Courier New]WinMain[/font]), OR
+[*][b]Ultimate ASI Loader[/b] (x64 [font=Courier New]dinput8.dll[/font], install with [font=Courier New]./scripts/install.sh --asi[/font]).
+[/list]
+
+[line]
+
+[size=5][b]Installation (Desktop Linux & Steam Deck)[/b][/size]
+
+1. Extract the release archive and run the installer:
+[code]
+unzip Thunder-Spear-AOT3-Linux-v2.3.1.zip
+cd Thunder-Spear-AOT3-Linux-v2.3.1
+./scripts/install.sh          # For AOT3 Mod Loader (plugins/aot3_linux_port.dll)
+# OR:
+./scripts/install.sh --asi    # For Ultimate ASI Loader (scripts/aot3_linux_port.asi)
+[/code]
+(If your game is installed in a custom non-Steam path, prefix with [font=Courier New]AOT3_GAME_DIR="/path/to/Attack on Titan 3"[/font].)
+
+2. Generate optimal Steam Launch Options for your GPU and kernel:
+[code]
+./aot3-native.sh --print-steam-launch-options
+[/code]
+Paste the printed line into [b]Steam -> Attack on Titan 3 -> Properties -> Launch Options[/b] (recommended Proton version: [b]Proton Experimental[/b]).
+
+(Optional: If you use [font=Courier New]umu-run[/font], you can also launch directly via [font=Courier New]./aot3-native.sh[/font] to run the native Linux [font=Courier New]aot3-io-daemon[/font] page-cache prefetcher alongside the game.)
+
+[line]
+
+[size=5][b]Uninstallation[/b][/size]
+Run [font=Courier New]./scripts/uninstall.sh[/font] (or delete [font=Courier New]plugins/aot3_linux_port.dll[/font] and [font=Courier New]plugins/aot3_linux_port.ini[/font]). No game files or saves are modified on disk.
+
+[size=5][b]Source Code & Security Audit[/b][/size]
+[list]
+[*]GitHub Repository (MIT License): [url=https://github.com/Ryuk94/aot3-thunder-spear]https://github.com/Ryuk94/aot3-thunder-spear[/url]
+[*]Full Binary Patch RVA & Hook Audit: [url=https://github.com/Ryuk94/aot3-thunder-spear/blob/main/docs/SECURITY_AND_PATCHES.md]docs/SECURITY_AND_PATCHES.md[/url]
+[/list]

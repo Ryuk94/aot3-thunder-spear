@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/banner.jpg" alt="Thunder Spear Banner" width="100%" />
+</p>
+
 # Thunder Spear: Attack on Titan 3 Linux Fix & Performance Mod
 
 [![Build & Verify Release](https://img.shields.io/github/actions/workflow/status/Ryuk94/aot3-thunder-spear/build.yml?branch=main&label=Build%20%26%20PE%20Audit)](../../actions)
