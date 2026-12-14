@@ -1,0 +1,21 @@
+# Build & release outputs (never commit precompiled binaries to source tree)
+build/
+dist/
+*.dll
+*.asi
+*.exe
+*.o
+*.so
+*.a
+
+# Runtime logs & local telemetry
+*.log
+*.status.json
+hotset.json
+telemetry.json
+
+# Editor / OS swap files
+*~
+.DS_Store
+.vscode/
+.idea/

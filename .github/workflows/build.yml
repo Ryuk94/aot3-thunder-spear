@@ -1,0 +1,69 @@
+name: Build & Verify Release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Reproducible Source Build & Security Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install MinGW-w64 & C++20 toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ g++-mingw-w64-x86-64 binutils-mingw-w64-x86-64 make zip
+
+      - name: Validate Bash scripts syntax
+        run: |
+          bash -n aot3-native.sh scripts/*.sh
+
+      - name: Ensure no precompiled binaries exist in source tree
+        run: |
+          ! find . -maxdepth 3 \( -name "*.dll" -o -name "*.asi" -o -name "*.exe" \) | grep -q .
+
+      - name: Build plugin DLL, Linux I/O daemon, and release bundles
+        run: |
+          make release
+          cat dist/SHA256SUMS.txt
+
+      - name: Audit PE exports & verify zero network DLL imports
+        run: |
+          x86_64-w64-mingw32-objdump -p build/aot3_linux_port.dll > build/pe_headers.txt
+          grep -q "AOT3Plugin_EarlyLoad" build/pe_headers.txt
+          echo "Verified export: AOT3Plugin_EarlyLoad"
+          if grep -iE "DLL Name:.*(ws2_32|wsock32|wininet|winhttp|urlmon|crypt32)" build/pe_headers.txt; then
+            echo "ERROR: Unexpected network/crypto DLL import detected!"
+            exit 1
+          fi
+          echo "Verified zero network imports (100% offline)."
+          grep -i "DLL Name:" build/pe_headers.txt
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: AOT3-Linux-Ultimate-Port
+          path: |
+            dist/*.tar.gz
+            dist/*.zip
+            dist/SHA256SUMS.txt
+
+      - name: Publish GitHub Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/*.tar.gz
+            dist/*.zip
+            dist/SHA256SUMS.txt
