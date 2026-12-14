@@ -397,7 +397,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID) {
         aot3::ResetLogFile();
         aot3::LoadConfig(hModule);
 
-        aot3::LogMsg("=== Thunder Spear v2.3.1 — AOT3 Linux Performance Suite (EarlyLoad) ===");
+        aot3::LogMsg("=== Thunder Spear v2.3.1: AOT3 Linux Performance Mod (EarlyLoad) ===");
         if (!aot3::g_cfg.enabled) {
             aot3::LogMsg("Disabled via aot3_linux_port.ini or AOT3_PORT_DISABLE=1.");
             return TRUE;

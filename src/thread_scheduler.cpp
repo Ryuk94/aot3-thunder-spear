@@ -147,7 +147,7 @@ void PinMainThreadNow() {
         SetThreadAffinityMask(g_mainThreadHandle, static_cast<DWORD_PTR>(topo.primaryMask));
         SetThreadPriority(g_mainThreadHandle, THREAD_PRIORITY_ABOVE_NORMAL);
         ipc::RecordThread(g_mainThreadId, "AOT3_MainThread", THREAD_PRIORITY_ABOVE_NORMAL, topo.primaryMask);
-        LogMsg("Threads: Deferred pin applied to AOT3_MainThread (tid=%u, mask=0x%llx) — driver/overlay threads stay unrestricted.",
+        LogMsg("Threads: Deferred pin applied to AOT3_MainThread (tid=%u, mask=0x%llx), driver/overlay threads stay unrestricted.",
                g_mainThreadId, static_cast<unsigned long long>(topo.primaryMask));
     }
 }

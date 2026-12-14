@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ============================================================================
-# Thunder Spear (Attack on Titan 3 Linux) — Clean Uninstaller
+# Thunder Spear (Attack on Titan 3 Linux) - Uninstaller
 # Removes plugin binaries, runtime logs, and desktop shortcut cleanly.
 # ============================================================================
 

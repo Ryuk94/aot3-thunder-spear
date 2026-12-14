@@ -397,7 +397,7 @@ void InitVfsFastPath() {
 void RunStartupPrefetch() {
     if (!g_cfg.prefetchOnStartup) return;
     if (ipc::GetShm() != nullptr) {
-        LogMsg("VFS: Native Linux aot3-io-daemon active — delegating bulk page-cache warmup to daemon.");
+        LogMsg("VFS: Native Linux aot3-io-daemon active, delegating bulk page-cache warmup to daemon.");
         return;
     }
 

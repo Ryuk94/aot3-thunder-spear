@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ============================================================================
-# Thunder Spear (Attack on Titan 3 Linux) — Universal System & Performance Doctor
+# Thunder Spear (Attack on Titan 3 Linux) - System & Performance Check
 # ============================================================================
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -11,7 +11,7 @@ source "$SCRIPT_DIR/scripts/common_discovery.sh"
 GAME_DIR="$(aot3_discover_game_dir || printf '%s' "${AOT3_GAME_DIR:-}")"
 
 echo "=================================================================="
-echo "  Thunder Spear (Attack on Titan 3) — Linux Hardware & OS Doctor"
+echo "  Thunder Spear (Attack on Titan 3) - Linux Hardware & OS Check"
 echo "=================================================================="
 
 # 1. CPU & Kernel
@@ -45,7 +45,7 @@ fi
 # 4. Display, Kernel Sync, & Horizontal OS Audit
 echo "[Display] Session=${XDG_SESSION_TYPE:-unknown} Wayland=${WAYLAND_DISPLAY:-none}"
 if [[ -e /dev/ntsync ]]; then
-    echo "[NTSync]  ACTIVE (/dev/ntsync present — optimal Wine/Proton sync)"
+    echo "[NTSync]  ACTIVE (/dev/ntsync present, optimal Wine/Proton sync)"
 else
     echo "[NTSync]  NOT FOUND (will fall back to fsync/esync)"
 fi
@@ -70,7 +70,7 @@ if [[ -d "$GAME_DIR" ]]; then
     echo "[GameDir] $GAME_DIR"
     echo "[Storage] Device=$FS_DEV Filesystem=$FS_TYPE"
     if [[ "$FS_TYPE" == "fuseblk" ]]; then
-        echo "  [WARN]  Running on userspace ntfs-3g (fuseblk) — MAJOR load-time bottleneck!"
+        echo "  [WARN]  Running on userspace ntfs-3g (fuseblk), major load-time bottleneck!"
         if grep -qw ntfs3 /proc/filesystems || modinfo ntfs3 >/dev/null 2>&1; then
             echo "  [FIX]   In-kernel 'ntfs3' IS available! Run: sudo $SCRIPT_DIR/scripts/migrate_ntfs3.sh --dry-run"
         fi

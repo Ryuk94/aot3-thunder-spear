@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ============================================================================
-# Thunder Spear — Attack on Titan 3 Universal Auto-Tuning Linux Launcher
+# Thunder Spear: Attack on Titan 3 Linux Launcher
 # Works across NVIDIA, AMD RDNA / Steam Deck, Intel Arc, Native & Flatpak Steam,
 # Wayland/X11, and single-CCD / X3D / Intel hybrid CPUs.
 # ============================================================================

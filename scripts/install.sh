@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ============================================================================
-# Thunder Spear (Attack on Titan 3 Linux) — Universal Installer
+# Thunder Spear (Attack on Titan 3 Linux) - Installer
 # Supports both AOT3 Mod Loader (plugins/aot3_linux_port.dll, default)
 # and Ultimate ASI Loader (scripts/aot3_linux_port.asi via --asi).
 # ============================================================================
