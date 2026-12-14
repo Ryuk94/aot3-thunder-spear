@@ -2,7 +2,7 @@ MINGW_CXX := x86_64-w64-mingw32-g++
 HOST_CXX  := g++
 
 VERSION   := 2.3.1
-DIST_NAME := AOT3-Linux-Ultimate-Port-v$(VERSION)
+DIST_NAME := Thunder-Spear-AOT3-Linux-v$(VERSION)
 
 DLL_TARGET    := build/aot3_linux_port.dll
 DAEMON_TARGET := build/aot3-io-daemon

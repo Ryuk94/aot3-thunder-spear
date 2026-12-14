@@ -189,7 +189,7 @@ void WriteStatusJson() {
 
     std::fprintf(f,
         "{\n"
-        "  \"plugin\": \"AOT3 Linux Ultimate Port\",\n"
+        "  \"plugin\": \"Thunder Spear (AOT3 Linux)\",\n"
         "  \"version\": \"2.3.1\",\n"
         "  \"early_load\": true,\n"
         "  \"ipc_connected\": %s,\n"
@@ -397,7 +397,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID) {
         aot3::ResetLogFile();
         aot3::LoadConfig(hModule);
 
-        aot3::LogMsg("=== AOT3 Linux Ultimate Port v2.3.1 (EarlyLoad) ===");
+        aot3::LogMsg("=== Thunder Spear v2.3.1 — AOT3 Linux Performance Suite (EarlyLoad) ===");
         if (!aot3::g_cfg.enabled) {
             aot3::LogMsg("Disabled via aot3_linux_port.ini or AOT3_PORT_DISABLE=1.");
             return TRUE;

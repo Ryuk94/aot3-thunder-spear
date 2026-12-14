@@ -208,7 +208,7 @@ int RunWatchMode() {
         double avgFps = shm->avgFrameUs > 0 ? 1000000.0 / shm->avgFrameUs : 0.0;
         double p99Fps = shm->p99FrameUs > 0 ? 1000000.0 / shm->p99FrameUs : 0.0;
         std::printf("\033[2J\033[H");
-        std::printf("=== AOT3 Ultimate Linux Port — Live Telemetry ===\n");
+        std::printf("=== Thunder Spear (AOT3 Linux) — Live Telemetry ===\n");
         std::printf("Daemon PID: %u | Game PID: %u | CPU: %s (%uP/%uL, L3=%u)\n",
                     shm->daemonPid, shm->gamePid, shm->cpuProfileName,
                     shm->physicalCores, shm->logicalCores, shm->l3GroupCount);

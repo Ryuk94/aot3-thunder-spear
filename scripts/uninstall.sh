@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ============================================================================
-# AOT3 Ultimate Linux Port — Clean Uninstaller
+# Thunder Spear (Attack on Titan 3 Linux) — Clean Uninstaller
 # Removes plugin binaries, runtime logs, and desktop shortcut cleanly.
 # ============================================================================
 

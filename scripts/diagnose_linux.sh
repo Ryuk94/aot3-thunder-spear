@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ============================================================================
-# AOT3 Ultimate Linux Port — Universal System & Performance Doctor
+# Thunder Spear (Attack on Titan 3 Linux) — Universal System & Performance Doctor
 # ============================================================================
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -11,7 +11,7 @@ source "$SCRIPT_DIR/scripts/common_discovery.sh"
 GAME_DIR="$(aot3_discover_game_dir || printf '%s' "${AOT3_GAME_DIR:-}")"
 
 echo "=================================================================="
-echo "  Attack on Titan 3 — Ultimate Linux Port Hardware & OS Doctor"
+echo "  Thunder Spear (Attack on Titan 3) — Linux Hardware & OS Doctor"
 echo "=================================================================="
 
 # 1. CPU & Kernel

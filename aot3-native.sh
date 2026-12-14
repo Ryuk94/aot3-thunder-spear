@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ============================================================================
-# AOT3 Ultimate Linux Port — Universal Auto-Tuning Launcher
+# Thunder Spear — Attack on Titan 3 Universal Auto-Tuning Linux Launcher
 # Works across NVIDIA, AMD RDNA / Steam Deck, Intel Arc, Native & Flatpak Steam,
 # Wayland/X11, and single-CCD / X3D / Intel hybrid CPUs.
 # ============================================================================
@@ -504,10 +504,10 @@ if [[ "$USE_DAEMON" -eq 1 && -n "$DAEMON_BIN" ]]; then
     sleep 0.15
 fi
 
-echo "[aot3-native] Hardware: GPU=$GPU_VENDOR ReBAR=$HAS_REBAR Cores=$PHYS_CORES NTSync=$HAS_NTSYNC Wayland=$USE_WAYLAND"
-echo "[aot3-native] Proton  : $PROTON_DIR"
-echo "[aot3-native] Prefix  : $PREFIX_DIR"
-echo "[aot3-native] GameDir : $GAME_DIR"
+echo "[thunder-spear] Hardware: GPU=$GPU_VENDOR ReBAR=$HAS_REBAR Cores=$PHYS_CORES NTSync=$HAS_NTSYNC Wayland=$USE_WAYLAND"
+echo "[thunder-spear] Proton  : $PROTON_DIR"
+echo "[thunder-spear] Prefix  : $PREFIX_DIR"
+echo "[thunder-spear] GameDir : $GAME_DIR"
 
 cd "$GAME_DIR"
 

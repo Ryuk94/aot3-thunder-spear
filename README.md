@@ -1,11 +1,13 @@
-# Attack on Titan 3 — Ultimate Linux Port & Performance Suite
+# Thunder Spear — Attack on Titan 3 Linux Performance & Port Suite
 
-[![Build & Verify Release](https://img.shields.io/github/actions/workflow/status/Ryuk94/aot3-linux-ultimate-port/build.yml?branch=main&label=Reproducible%20Build%20%26%20PE%20Audit)](../../actions)
+[![Build & Verify Release](https://img.shields.io/github/actions/workflow/status/Ryuk94/aot3-thunder-spear/build.yml?branch=main&label=Reproducible%20Build%20%26%20PE%20Audit)](../../actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20SteamOS%20%7C%20Proton-orange.svg)](#hardware--platform-compatibility)
 [![Offline Only](https://img.shields.io/badge/Network%20Imports-Zero%20(100%25%20Offline)-brightgreen.svg)](docs/SECURITY_AND_PATCHES.md)
 
-A ground-up, reverse-engineered **Katana Engine Linux optimization plugin (`aot3_linux_port.dll`)**, **native Linux predictive I/O daemon (`aot3-io-daemon`)**, and **auto-tuning Proton/Vulkan launcher (`aot3-native.sh`)** designed to make **Attack on Titan 3** run better on Linux and Steam Deck than on native Windows.
+> *"Engineered by the Survey Corps for Tux — built to shatter Katana Engine's toughest armor on Linux and Steam Deck."*
+
+**Thunder Spear** is a ground-up, reverse-engineered **Katana Engine optimization plugin (`aot3_linux_port.dll`)**, **native Linux predictive I/O daemon (`aot3-io-daemon`)**, and **auto-tuning Proton/Vulkan launcher (`aot3-native.sh`)** designed to make **Attack on Titan 3** run faster, smoother, and cleaner on Linux and Steam Deck than on native Windows.
 
 ---
 
@@ -31,7 +33,7 @@ Out of the box on Linux under Proton + `vkd3d-proton`, **Attack on Titan 3** suf
 
 Measured live on Linux (CachyOS, Ryzen 5 5600X 6C/12T, NVIDIA GeForce RTX 5070 16 GiB ReBAR, Proton Experimental, Wayland) including a continuous **2 hour 12 minute (`866,490`-frame)** gameplay, cutscene, and Character Creator soak test:
 
-| Metric | Out-of-the-Box Linux / Proton | With AOT3 Ultimate Linux Port (`v2.3.1`) | Improvement / Result |
+| Metric | Out-of-the-Box Linux / Proton | With Thunder Spear (`v2.3.1`) | Improvement / Result |
 | :--- | :--- | :--- | :--- |
 | **Average Gameplay Framerate** | `26.3 FPS` (`vkd3d_queue` BAR1 + `Signal` stall) | **`119.95 FPS`** (locked `120 FPS` cap; `145+ FPS` uncapped) | **`4.56×` higher FPS** |
 | **1% Low Framerate (P99)** | `18–22 FPS` | **`118.08 FPS`** (`8.34 ms` avg / `8.47 ms` P99 across `866,490` frames) | **Flatline frame pacing** |
@@ -93,8 +95,8 @@ You need **one** standard DLL/ASI hook loader in your `Attack on Titan 3` game f
 
 **From a GitHub Release archive:**
 ```bash
-tar -xzf AOT3-Linux-Ultimate-Port-v2.3.1.tar.gz
-cd AOT3-Linux-Ultimate-Port-v2.3.1
+tar -xzf Thunder-Spear-AOT3-Linux-v2.3.1.tar.gz
+cd Thunder-Spear-AOT3-Linux-v2.3.1
 ./scripts/install.sh          # For AOT3 Mod Loader (plugins/aot3_linux_port.dll)
 # OR:
 ./scripts/install.sh --asi    # For Ultimate ASI Loader (scripts/aot3_linux_port.asi)
@@ -102,8 +104,8 @@ cd AOT3-Linux-Ultimate-Port-v2.3.1
 
 **Or build directly from source in ~3 seconds (Arch / CachyOS / Ubuntu / Fedora):**
 ```bash
-git clone https://github.com/Ryuk94/aot3-linux-ultimate-port.git
-cd aot3-linux-ultimate-port
+git clone https://github.com/Ryuk94/aot3-thunder-spear.git
+cd aot3-thunder-spear
 make
 ./scripts/install.sh
 ```
@@ -125,7 +127,7 @@ Copy the printed single line into **Steam → Attack on Titan 3 → Properties �
 
 ### 2B. Launching via Native Linux Launcher (`aot3-native.sh` + `aot3-io-daemon`)
 
-If `umu-launcher` (`umu-run`) is installed, launching via `./aot3-native.sh` (or the installed **Attack on Titan 3 (Ultimate Linux Port)** desktop shortcut) automatically starts the native Linux `aot3-io-daemon` predictive pre-warmer and preserves your existing Steam prefix and saves:
+If `umu-launcher` (`umu-run`) is installed, launching via `./aot3-native.sh` (or the installed **Attack on Titan 3 (Thunder Spear)** desktop shortcut) automatically starts the native Linux `aot3-io-daemon` predictive pre-warmer and preserves your existing Steam prefix and saves:
 
 ```bash
 ./aot3-native.sh                     # Auto-tuned Wayland/X11 + NTSync + aot3-io-daemon

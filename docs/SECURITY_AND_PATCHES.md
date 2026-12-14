@@ -1,6 +1,6 @@
-# Security, Transparency & Binary Patch Audit
+# Thunder Spear — Security, Transparency & Binary Patch Audit
 
-Because native DLL/ASI game mods run inside the game's process space, Linux gamers rightly expect **complete transparency**. This document details every file touched, every Win32/COM hook installed, every single byte patched in `AOT3.exe` memory, and how to independently compile and audit the binary from source.
+Because native DLL/ASI game mods run inside the game's process space, Linux gamers rightly expect **complete transparency**. This document details every file touched by **Thunder Spear**, every Win32/COM hook installed, every single byte patched in `AOT3.exe` memory, and how to independently compile and audit the binary from source.
 
 ---
 

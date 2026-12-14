@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ============================================================================
-# AOT3 Ultimate Linux Port — Universal Installer
+# Thunder Spear (Attack on Titan 3 Linux) — Universal Installer
 # Supports both AOT3 Mod Loader (plugins/aot3_linux_port.dll, default)
 # and Ultimate ASI Loader (scripts/aot3_linux_port.asi via --asi).
 # ============================================================================
@@ -97,8 +97,8 @@ if [[ "$INSTALL_DESKTOP" -eq 1 ]]; then
     mkdir -p "$DESKTOP_DIR"
     cat > "$DESKTOP_DIR/aot3-native.desktop" <<EOF
 [Desktop Entry]
-Name=Attack on Titan 3 (Ultimate Linux Port)
-Comment=Launch Attack on Titan 3 with Katana Engine Linux optimizations and predictive I/O
+Name=Attack on Titan 3 (Thunder Spear)
+Comment=Launch Attack on Titan 3 with Thunder Spear Katana Engine Linux optimizations and predictive I/O
 Exec=$PROJECT_DIR/aot3-native.sh
 Path=$GAME_DIR
 Terminal=false
