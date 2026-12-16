@@ -6,7 +6,7 @@
 
 [![Build & Verify Release](https://img.shields.io/github/actions/workflow/status/Ryuk94/aot3-thunder-spear/build.yml?branch=main&label=Build%20%26%20PE%20Audit)](../../actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20SteamOS%20%7C%20Proton-orange.svg)](#compatibility)
+[![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20SteamOS%20%7C%20Windows-orange.svg)](#compatibility)
 [![Offline Only](https://img.shields.io/badge/Network%20Imports-Zero-brightgreen.svg)](docs/SECURITY_AND_PATCHES.md)
 
 > [!IMPORTANT]
@@ -14,6 +14,14 @@
 > It was built iteratively with an AI coding agent while debugging real gameplay sessions using `perf`, `objdump`, Wine/Proton logs, and `vkd3d-proton` traces. Because you should never blindly trust a random DLL from the internet (especially an AI-assisted one), no precompiled binaries are checked into this repo, every memory patch and API hook is documented byte-for-byte in [docs/SECURITY_AND_PATCHES.md](docs/SECURITY_AND_PATCHES.md), and GitHub Actions compiles the release DLL from source and checks `objdump -p` to verify it imports zero networking libraries. Read the code, build it yourself with `make` if you prefer, and use at your own risk.
 
 Thunder Spear is a native performance plugin (`aot3_linux_port.dll`), an optional Linux page-cache prefetcher (`aot3-io-daemon`), and a Proton wrapper script (`aot3-native.sh`) that fixes the major graphical bugs, slow load times, and severe framerate drops in **Attack on Titan 3** on Linux and Steam Deck.
+
+### 3C. Running on Windows (`Thunder-Spear-AOT3-Windows-v2.3.2.zip`)
+
+`aot3_linux_port.dll` automatically detects native Windows at startup and skips Wine/Proton-only hooks (`MediaFix`, `CanonicalizeCase`, and `/dev/shm` IPC), while keeping all multi-core thread pool unlocks, CPU topology scheduling, Copy-Queue `Signal()` elision, `MapViewOfFile` read caching, and the 120 FPS frame pacer:
+
+1. Install **AOT3 Mod Loader** (`dinput8.dll`) or **Ultimate ASI Loader** (`x64` `dinput8.dll`) next to `AOT3.exe`.
+2. Extract `Thunder-Spear-AOT3-Windows-v2.3.2.zip` and copy `plugins\aot3_linux_port.dll` and `plugins\aot3_linux_port.ini` into `<GameFolder>\plugins\` (or rename the DLL to `aot3_linux_port.asi` in `<GameFolder>\scripts\` for Ultimate ASI Loader).
+3. Launch the game normally through Steam.
 
 ---
 
@@ -36,6 +44,14 @@ Out of the box under Proton and `vkd3d-proton`, Attack on Titan 3 has a nasty mi
 5. **Hardcoded thread limits**
    `AOT3.exe` caps its main task scheduler at 75% of logical cores, subtracts 2 threads from resource loading, caps PSO compilation at 6 threads, and caps procedural init at 2 threads.
 
+### 3C. Running on Windows (`Thunder-Spear-AOT3-Windows-v2.3.2.zip`)
+
+`aot3_linux_port.dll` automatically detects native Windows at startup and skips Wine/Proton-only hooks (`MediaFix`, `CanonicalizeCase`, and `/dev/shm` IPC), while keeping all multi-core thread pool unlocks, CPU topology scheduling, Copy-Queue `Signal()` elision, `MapViewOfFile` read caching, and the 120 FPS frame pacer:
+
+1. Install **AOT3 Mod Loader** (`dinput8.dll`) or **Ultimate ASI Loader** (`x64` `dinput8.dll`) next to `AOT3.exe`.
+2. Extract `Thunder-Spear-AOT3-Windows-v2.3.2.zip` and copy `plugins\aot3_linux_port.dll` and `plugins\aot3_linux_port.ini` into `<GameFolder>\plugins\` (or rename the DLL to `aot3_linux_port.asi` in `<GameFolder>\scripts\` for Ultimate ASI Loader).
+3. Launch the game normally through Steam.
+
 ---
 
 ## Measured Results
@@ -43,7 +59,39 @@ Out of the box under Proton and `vkd3d-proton`, Attack on Titan 3 has a nasty mi
 Tested on CachyOS (Ryzen 5 5600X 6C/12T, RTX 5070 with ReBAR, Proton Experimental, Wayland), including a continuous 2 hour 12 minute gameplay session (866,490 frames) covering missions, cutscenes, and character creation:
 
 | Metric | Stock / Unpatched Proton | With Thunder Spear (`v2.3.1`) | Notes |
-| :--- | :--- | :--- | :--- |
+| :### 3C. Running on Windows (`Thunder-Spear-AOT3-Windows-v2.3.2.zip`)
+
+`aot3_linux_port.dll` automatically detects native Windows at startup and skips Wine/Proton-only hooks (`MediaFix`, `CanonicalizeCase`, and `/dev/shm` IPC), while keeping all multi-core thread pool unlocks, CPU topology scheduling, Copy-Queue `Signal()` elision, `MapViewOfFile` read caching, and the 120 FPS frame pacer:
+
+1. Install **AOT3 Mod Loader** (`dinput8.dll`) or **Ultimate ASI Loader** (`x64` `dinput8.dll`) next to `AOT3.exe`.
+2. Extract `Thunder-Spear-AOT3-Windows-v2.3.2.zip` and copy `plugins\aot3_linux_port.dll` and `plugins\aot3_linux_port.ini` into `<GameFolder>\plugins\` (or rename the DLL to `aot3_linux_port.asi` in `<GameFolder>\scripts\` for Ultimate ASI Loader).
+3. Launch the game normally through Steam.
+
+--- | :### 3C. Running on Windows (`Thunder-Spear-AOT3-Windows-v2.3.2.zip`)
+
+`aot3_linux_port.dll` automatically detects native Windows at startup and skips Wine/Proton-only hooks (`MediaFix`, `CanonicalizeCase`, and `/dev/shm` IPC), while keeping all multi-core thread pool unlocks, CPU topology scheduling, Copy-Queue `Signal()` elision, `MapViewOfFile` read caching, and the 120 FPS frame pacer:
+
+1. Install **AOT3 Mod Loader** (`dinput8.dll`) or **Ultimate ASI Loader** (`x64` `dinput8.dll`) next to `AOT3.exe`.
+2. Extract `Thunder-Spear-AOT3-Windows-v2.3.2.zip` and copy `plugins\aot3_linux_port.dll` and `plugins\aot3_linux_port.ini` into `<GameFolder>\plugins\` (or rename the DLL to `aot3_linux_port.asi` in `<GameFolder>\scripts\` for Ultimate ASI Loader).
+3. Launch the game normally through Steam.
+
+--- | :### 3C. Running on Windows (`Thunder-Spear-AOT3-Windows-v2.3.2.zip`)
+
+`aot3_linux_port.dll` automatically detects native Windows at startup and skips Wine/Proton-only hooks (`MediaFix`, `CanonicalizeCase`, and `/dev/shm` IPC), while keeping all multi-core thread pool unlocks, CPU topology scheduling, Copy-Queue `Signal()` elision, `MapViewOfFile` read caching, and the 120 FPS frame pacer:
+
+1. Install **AOT3 Mod Loader** (`dinput8.dll`) or **Ultimate ASI Loader** (`x64` `dinput8.dll`) next to `AOT3.exe`.
+2. Extract `Thunder-Spear-AOT3-Windows-v2.3.2.zip` and copy `plugins\aot3_linux_port.dll` and `plugins\aot3_linux_port.ini` into `<GameFolder>\plugins\` (or rename the DLL to `aot3_linux_port.asi` in `<GameFolder>\scripts\` for Ultimate ASI Loader).
+3. Launch the game normally through Steam.
+
+--- | :### 3C. Running on Windows (`Thunder-Spear-AOT3-Windows-v2.3.2.zip`)
+
+`aot3_linux_port.dll` automatically detects native Windows at startup and skips Wine/Proton-only hooks (`MediaFix`, `CanonicalizeCase`, and `/dev/shm` IPC), while keeping all multi-core thread pool unlocks, CPU topology scheduling, Copy-Queue `Signal()` elision, `MapViewOfFile` read caching, and the 120 FPS frame pacer:
+
+1. Install **AOT3 Mod Loader** (`dinput8.dll`) or **Ultimate ASI Loader** (`x64` `dinput8.dll`) next to `AOT3.exe`.
+2. Extract `Thunder-Spear-AOT3-Windows-v2.3.2.zip` and copy `plugins\aot3_linux_port.dll` and `plugins\aot3_linux_port.ini` into `<GameFolder>\plugins\` (or rename the DLL to `aot3_linux_port.asi` in `<GameFolder>\scripts\` for Ultimate ASI Loader).
+3. Launch the game normally through Steam.
+
+--- |
 | **Gameplay FPS & Frame Pacing** | Variable (~60 to 104 FPS depending on scene/cap) | **119.95 FPS avg** | Locked 120 FPS cap (145+ FPS uncapped) |
 | **1% Low FPS (Stutter / Dips)** | ~30 to 58 FPS (with deeper streaming hitches) | **118.08 FPS** | 8.34 ms avg / 8.47 ms P99 across 866,490 frames |
 | **Cold Boot to Menu** | 23.49 s | **13.11 to 13.37 s** | ~43% faster startup |
@@ -52,6 +100,14 @@ Tested on CachyOS (Ryzen 5 5600X 6C/12T, RTX 5070 with ReBAR, Proton Experimenta
 | **Main Menu & Cutscenes** | Black screen | **22/22 videos working (12,146 frames)** | 0 bridge errors across 1080p and 540p WebM clips |
 | **Archive `ReadFile` Calls** | 3.52M Wine syscalls | **3.52M served from RAM (`24.1 GiB`)** | Handled via userspace `MapViewOfFile` (`memcpy`) |
 | **Engine Worker Threads** | 75% Task / 2T Proc / 6T PSO | **93% Task / 6-12T Proc / 12-16T PSO** | Scales automatically to your CPU core count |
+
+### 3C. Running on Windows (`Thunder-Spear-AOT3-Windows-v2.3.2.zip`)
+
+`aot3_linux_port.dll` automatically detects native Windows at startup and skips Wine/Proton-only hooks (`MediaFix`, `CanonicalizeCase`, and `/dev/shm` IPC), while keeping all multi-core thread pool unlocks, CPU topology scheduling, Copy-Queue `Signal()` elision, `MapViewOfFile` read caching, and the 120 FPS frame pacer:
+
+1. Install **AOT3 Mod Loader** (`dinput8.dll`) or **Ultimate ASI Loader** (`x64` `dinput8.dll`) next to `AOT3.exe`.
+2. Extract `Thunder-Spear-AOT3-Windows-v2.3.2.zip` and copy `plugins\aot3_linux_port.dll` and `plugins\aot3_linux_port.ini` into `<GameFolder>\plugins\` (or rename the DLL to `aot3_linux_port.asi` in `<GameFolder>\scripts\` for Ultimate ASI Loader).
+3. Launch the game normally through Steam.
 
 ---
 
@@ -72,6 +128,14 @@ Tested on CachyOS (Ryzen 5 5600X 6C/12T, RTX 5070 with ReBAR, Proton Experimenta
 - **Linux Predictive Page-Cache Sidecar (`daemon/aot3_io_daemon.cpp`)**
   Optional native Linux helper started by `aot3-native.sh`. Talks to the plugin over `/dev/shm/aot3_linux_ipc.bin`, remembers which `.fdata` files the game loads (`~/.cache/aot3/hotset.json`), pre-warms them into the Linux kernel page cache with `posix_fadvise` on boot, and offers a live terminal view (`./build/aot3-io-daemon --watch`).
 
+### 3C. Running on Windows (`Thunder-Spear-AOT3-Windows-v2.3.2.zip`)
+
+`aot3_linux_port.dll` automatically detects native Windows at startup and skips Wine/Proton-only hooks (`MediaFix`, `CanonicalizeCase`, and `/dev/shm` IPC), while keeping all multi-core thread pool unlocks, CPU topology scheduling, Copy-Queue `Signal()` elision, `MapViewOfFile` read caching, and the 120 FPS frame pacer:
+
+1. Install **AOT3 Mod Loader** (`dinput8.dll`) or **Ultimate ASI Loader** (`x64` `dinput8.dll`) next to `AOT3.exe`.
+2. Extract `Thunder-Spear-AOT3-Windows-v2.3.2.zip` and copy `plugins\aot3_linux_port.dll` and `plugins\aot3_linux_port.ini` into `<GameFolder>\plugins\` (or rename the DLL to `aot3_linux_port.asi` in `<GameFolder>\scripts\` for Ultimate ASI Loader).
+3. Launch the game normally through Steam.
+
 ---
 
 ## Compatibility
@@ -85,6 +149,14 @@ Everything detects your hardware and Steam layout at runtime (no hardcoded paths
 - **CPUs**: AMD single-CCD and Dual-CCD X3D, Intel Hybrid P+E, and 4C/8T handhelds.
 - **Steam & Proton**: Native Steam, Flatpak Steam, SteamOS Gaming Mode, and standalone `umu-run`. Tested primarily on **Proton Experimental** (recommended), **Proton-CachyOS**, and **GE-Proton**. Uses `/dev/ntsync` automatically on Linux 6.14+ kernels and falls back to `fsync`/`esync` otherwise.
 - **Mod Loaders**: Works with **AOT3 Mod Loader** (`plugins/aot3_linux_port.dll`) and **Ultimate ASI Loader** (`scripts/aot3_linux_port.asi`), alongside regular asset mods installed through Amethyst or AOT3 Mod Loader.
+
+### 3C. Running on Windows (`Thunder-Spear-AOT3-Windows-v2.3.2.zip`)
+
+`aot3_linux_port.dll` automatically detects native Windows at startup and skips Wine/Proton-only hooks (`MediaFix`, `CanonicalizeCase`, and `/dev/shm` IPC), while keeping all multi-core thread pool unlocks, CPU topology scheduling, Copy-Queue `Signal()` elision, `MapViewOfFile` read caching, and the 120 FPS frame pacer:
+
+1. Install **AOT3 Mod Loader** (`dinput8.dll`) or **Ultimate ASI Loader** (`x64` `dinput8.dll`) next to `AOT3.exe`.
+2. Extract `Thunder-Spear-AOT3-Windows-v2.3.2.zip` and copy `plugins\aot3_linux_port.dll` and `plugins\aot3_linux_port.ini` into `<GameFolder>\plugins\` (or rename the DLL to `aot3_linux_port.asi` in `<GameFolder>\scripts\` for Ultimate ASI Loader).
+3. Launch the game normally through Steam.
 
 ---
 
@@ -140,6 +212,14 @@ To watch live stats while playing:
 ./build/aot3-io-daemon --watch
 ```
 
+### 3C. Running on Windows (`Thunder-Spear-AOT3-Windows-v2.3.2.zip`)
+
+`aot3_linux_port.dll` automatically detects native Windows at startup and skips Wine/Proton-only hooks (`MediaFix`, `CanonicalizeCase`, and `/dev/shm` IPC), while keeping all multi-core thread pool unlocks, CPU topology scheduling, Copy-Queue `Signal()` elision, `MapViewOfFile` read caching, and the 120 FPS frame pacer:
+
+1. Install **AOT3 Mod Loader** (`dinput8.dll`) or **Ultimate ASI Loader** (`x64` `dinput8.dll`) next to `AOT3.exe`.
+2. Extract `Thunder-Spear-AOT3-Windows-v2.3.2.zip` and copy `plugins\aot3_linux_port.dll` and `plugins\aot3_linux_port.ini` into `<GameFolder>\plugins\` (or rename the DLL to `aot3_linux_port.asi` in `<GameFolder>\scripts\` for Ultimate ASI Loader).
+3. Launch the game normally through Steam.
+
 ---
 
 ## Extra Scripts
@@ -149,6 +229,14 @@ To watch live stats while playing:
 - `sudo ./scripts/migrate_ntfs3.sh --dry-run`: Optional helper if your game is on a shared Windows NTFS partition still mounted with slow FUSE `ntfs-3g` instead of the kernel `ntfs3` driver.
 - `./scripts/uninstall.sh`: Removes the plugin, config, logs, `/dev/shm` file, and desktop shortcut.
 
+### 3C. Running on Windows (`Thunder-Spear-AOT3-Windows-v2.3.2.zip`)
+
+`aot3_linux_port.dll` automatically detects native Windows at startup and skips Wine/Proton-only hooks (`MediaFix`, `CanonicalizeCase`, and `/dev/shm` IPC), while keeping all multi-core thread pool unlocks, CPU topology scheduling, Copy-Queue `Signal()` elision, `MapViewOfFile` read caching, and the 120 FPS frame pacer:
+
+1. Install **AOT3 Mod Loader** (`dinput8.dll`) or **Ultimate ASI Loader** (`x64` `dinput8.dll`) next to `AOT3.exe`.
+2. Extract `Thunder-Spear-AOT3-Windows-v2.3.2.zip` and copy `plugins\aot3_linux_port.dll` and `plugins\aot3_linux_port.ini` into `<GameFolder>\plugins\` (or rename the DLL to `aot3_linux_port.asi` in `<GameFolder>\scripts\` for Ultimate ASI Loader).
+3. Launch the game normally through Steam.
+
 ---
 
 ## Configuration (`aot3_linux_port.ini`)
@@ -156,7 +244,31 @@ To watch live stats while playing:
 Every feature can be adjusted or turned off in `plugins/aot3_linux_port.ini` (or `scripts/aot3_linux_port.ini`):
 
 | Key | Default | What it controls |
-| :--- | :---: | :--- |
+| :### 3C. Running on Windows (`Thunder-Spear-AOT3-Windows-v2.3.2.zip`)
+
+`aot3_linux_port.dll` automatically detects native Windows at startup and skips Wine/Proton-only hooks (`MediaFix`, `CanonicalizeCase`, and `/dev/shm` IPC), while keeping all multi-core thread pool unlocks, CPU topology scheduling, Copy-Queue `Signal()` elision, `MapViewOfFile` read caching, and the 120 FPS frame pacer:
+
+1. Install **AOT3 Mod Loader** (`dinput8.dll`) or **Ultimate ASI Loader** (`x64` `dinput8.dll`) next to `AOT3.exe`.
+2. Extract `Thunder-Spear-AOT3-Windows-v2.3.2.zip` and copy `plugins\aot3_linux_port.dll` and `plugins\aot3_linux_port.ini` into `<GameFolder>\plugins\` (or rename the DLL to `aot3_linux_port.asi` in `<GameFolder>\scripts\` for Ultimate ASI Loader).
+3. Launch the game normally through Steam.
+
+--- | :### 3C. Running on Windows (`Thunder-Spear-AOT3-Windows-v2.3.2.zip`)
+
+`aot3_linux_port.dll` automatically detects native Windows at startup and skips Wine/Proton-only hooks (`MediaFix`, `CanonicalizeCase`, and `/dev/shm` IPC), while keeping all multi-core thread pool unlocks, CPU topology scheduling, Copy-Queue `Signal()` elision, `MapViewOfFile` read caching, and the 120 FPS frame pacer:
+
+1. Install **AOT3 Mod Loader** (`dinput8.dll`) or **Ultimate ASI Loader** (`x64` `dinput8.dll`) next to `AOT3.exe`.
+2. Extract `Thunder-Spear-AOT3-Windows-v2.3.2.zip` and copy `plugins\aot3_linux_port.dll` and `plugins\aot3_linux_port.ini` into `<GameFolder>\plugins\` (or rename the DLL to `aot3_linux_port.asi` in `<GameFolder>\scripts\` for Ultimate ASI Loader).
+3. Launch the game normally through Steam.
+
+---: | :### 3C. Running on Windows (`Thunder-Spear-AOT3-Windows-v2.3.2.zip`)
+
+`aot3_linux_port.dll` automatically detects native Windows at startup and skips Wine/Proton-only hooks (`MediaFix`, `CanonicalizeCase`, and `/dev/shm` IPC), while keeping all multi-core thread pool unlocks, CPU topology scheduling, Copy-Queue `Signal()` elision, `MapViewOfFile` read caching, and the 120 FPS frame pacer:
+
+1. Install **AOT3 Mod Loader** (`dinput8.dll`) or **Ultimate ASI Loader** (`x64` `dinput8.dll`) next to `AOT3.exe`.
+2. Extract `Thunder-Spear-AOT3-Windows-v2.3.2.zip` and copy `plugins\aot3_linux_port.dll` and `plugins\aot3_linux_port.ini` into `<GameFolder>\plugins\` (or rename the DLL to `aot3_linux_port.asi` in `<GameFolder>\scripts\` for Ultimate ASI Loader).
+3. Launch the game normally through Steam.
+
+--- |
 | `[FramePacer] TargetFPS` | `120` | Gameplay framerate cap (`0` = uncapped). |
 | `[FramePacer] LoadingTargetFPS` | `240` | Temporary cap during file/PSO bursts so DX12 upload rings drain faster. |
 | `[DXGI] EnableQueueBackpressure` | `1` | Elides empty Copy-Queue `Signal()` loops and paces `vkd3d_queue` submissions. |
@@ -166,6 +278,14 @@ Every feature can be adjusted or turned off in `plugins/aot3_linux_port.ini` (or
 | `[CPU] EnableThreadScheduler` | `1` | Enables CPU topology detection and 4-tier thread affinity scheduling. |
 
 To quickly test vanilla behavior without editing the INI, pass `./aot3-native.sh --disable-plugin` or set `AOT3_PORT_DISABLE=1`.
+
+### 3C. Running on Windows (`Thunder-Spear-AOT3-Windows-v2.3.2.zip`)
+
+`aot3_linux_port.dll` automatically detects native Windows at startup and skips Wine/Proton-only hooks (`MediaFix`, `CanonicalizeCase`, and `/dev/shm` IPC), while keeping all multi-core thread pool unlocks, CPU topology scheduling, Copy-Queue `Signal()` elision, `MapViewOfFile` read caching, and the 120 FPS frame pacer:
+
+1. Install **AOT3 Mod Loader** (`dinput8.dll`) or **Ultimate ASI Loader** (`x64` `dinput8.dll`) next to `AOT3.exe`.
+2. Extract `Thunder-Spear-AOT3-Windows-v2.3.2.zip` and copy `plugins\aot3_linux_port.dll` and `plugins\aot3_linux_port.ini` into `<GameFolder>\plugins\` (or rename the DLL to `aot3_linux_port.asi` in `<GameFolder>\scripts\` for Ultimate ASI Loader).
+3. Launch the game normally through Steam.
 
 ---
 

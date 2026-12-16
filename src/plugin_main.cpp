@@ -189,8 +189,8 @@ void WriteStatusJson() {
 
     std::fprintf(f,
         "{\n"
-        "  \"plugin\": \"Thunder Spear (AOT3 Linux)\",\n"
-        "  \"version\": \"2.3.1\",\n"
+        "  \"plugin\": \"Thunder Spear (AOT3)\",\n"
+        "  \"version\": \"2.3.2\",\n"
         "  \"early_load\": true,\n"
         "  \"ipc_connected\": %s,\n"
         "  \"engine_patches\": {\n"
@@ -397,20 +397,36 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID) {
         aot3::ResetLogFile();
         aot3::LoadConfig(hModule);
 
-        aot3::LogMsg("=== Thunder Spear v2.3.1: AOT3 Linux Performance Mod (EarlyLoad) ===");
+        aot3::LogMsg("=== Thunder Spear v2.3.2: AOT3 Performance Mod (EarlyLoad) ===");
         if (!aot3::g_cfg.enabled) {
             aot3::LogMsg("Disabled via aot3_linux_port.ini or AOT3_PORT_DISABLE=1.");
             return TRUE;
         }
 
+        // Detect Wine/Proton vs native Windows so Windows users get zero-config compatibility
+        bool isWine = false;
+        if (HMODULE hNtdll = GetModuleHandleW(L"ntdll.dll")) {
+            isWine = (GetProcAddress(hNtdll, "wine_get_version") != nullptr);
+        }
+        if (!isWine) {
+            aot3::g_cfg.enableIpc = false;
+            aot3::g_cfg.canonicalizeCase = false;
+            aot3::g_cfg.fixCutsceneBlackScreen = false;
+            aot3::LogMsg("Runtime: Native Windows detected — auto-skipping Wine/Proton-only hooks (MediaFix, CaseCanon, Linux IPC).");
+        }
+
         // Order matters: IPC -> Topology -> Multi-Core Engine Patches -> MMap ReadCache -> VFS -> Thread Scheduler -> Media Fix -> DXGI
-        aot3::ipc::InitIpc();
+        if (aot3::g_cfg.enableIpc) {
+            aot3::ipc::InitIpc();
+        }
         aot3::DetectCpuTopology();
         aot3::patches::ApplyMultiCoreEnginePatches();
         aot3::mmapcache::InitMmapCache();
         aot3::vfs::InitVfsFastPath();
         aot3::threads::InitThreadScheduler();
-        aot3::media::InitMediaFix();
+        if (aot3::g_cfg.fixCutsceneBlackScreen) {
+            aot3::media::InitMediaFix();
+        }
         aot3::dxgi::InitDxgiStreamlineHooks();
         aot3::WriteStatusJson();
 

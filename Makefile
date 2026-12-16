@@ -1,8 +1,9 @@
 MINGW_CXX := x86_64-w64-mingw32-g++
 HOST_CXX  := g++
 
-VERSION   := 2.3.1
-DIST_NAME := Thunder-Spear-AOT3-Linux-v$(VERSION)
+VERSION      := 2.3.2
+DIST_NAME    := Thunder-Spear-AOT3-Linux-v$(VERSION)
+WIN_DIST     := Thunder-Spear-AOT3-Windows-v$(VERSION)
 
 DLL_TARGET    := build/aot3_linux_port.dll
 DAEMON_TARGET := build/aot3-io-daemon
@@ -54,8 +55,19 @@ release: all
 	elif command -v python3 >/dev/null 2>&1; then \
 		python3 -c 'import os, shutil; shutil.make_archive("dist/$(DIST_NAME)", "zip", "dist", "$(DIST_NAME)")'; \
 	fi
-	(cd dist && sha256sum $(DIST_NAME).tar.gz $(DIST_NAME).zip $(DIST_NAME)/plugins/aot3_linux_port.dll $(DIST_NAME)/bin/aot3-io-daemon > SHA256SUMS.txt)
-	@echo "Release bundle created: dist/$(DIST_NAME).tar.gz & dist/$(DIST_NAME).zip (with dist/SHA256SUMS.txt)"
+	@rm -rf dist/$(WIN_DIST)
+	@mkdir -p dist/$(WIN_DIST)/plugins
+	cp $(DLL_TARGET) dist/$(WIN_DIST)/plugins/aot3_linux_port.dll
+	cp plugins/aot3_linux_port.ini dist/$(WIN_DIST)/plugins/aot3_linux_port.ini
+	cp docs/README-Windows.txt dist/$(WIN_DIST)/README-Windows.txt
+	cp LICENSE dist/$(WIN_DIST)/LICENSE
+	@if command -v zip >/dev/null 2>&1; then \
+		(cd dist && zip -qr $(WIN_DIST).zip $(WIN_DIST)); \
+	elif command -v python3 >/dev/null 2>&1; then \
+		python3 -c 'import os, shutil; shutil.make_archive("dist/$(WIN_DIST)", "zip", "dist", "$(WIN_DIST)")'; \
+	fi
+	(cd dist && sha256sum $(DIST_NAME).tar.gz $(DIST_NAME).zip $(WIN_DIST).zip $(DIST_NAME)/plugins/aot3_linux_port.dll $(DIST_NAME)/bin/aot3-io-daemon > SHA256SUMS.txt)
+	@echo "Release bundles created: dist/$(DIST_NAME).tar.gz, dist/$(DIST_NAME).zip, dist/$(WIN_DIST).zip"
 
 clean:
 	rm -rf build dist

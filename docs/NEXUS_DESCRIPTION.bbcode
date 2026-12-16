@@ -58,6 +58,16 @@ Paste the printed line into [b]Steam -> Attack on Titan 3 -> Properties -> Launc
 
 [line]
 
+[size=5][b]Installation (Windows)[/b][/size]
+
+Download the [b]Thunder Spear v2.3.2 (Windows Edition)[/b] file ([font=Courier New]Thunder-Spear-AOT3-Windows-v2.3.2.zip[/font]). The DLL automatically detects native Windows and skips Proton-only workarounds while keeping all multi-core engine unlocks, CPU topology scheduling, Copy-Queue [font=Courier New]Signal()[/font] elision, [font=Courier New]MapViewOfFile[/font] read caching, and 120 FPS frame pacing.
+
+1. Make sure you have [b]AOT3 Mod Loader[/b] ([font=Courier New]dinput8.dll[/font]) or [b]Ultimate ASI Loader[/b] (x64 [font=Courier New]dinput8.dll[/font]) next to [font=Courier New]AOT3.exe[/font].
+2. Copy [font=Courier New]plugins\aot3_linux_port.dll[/font] and [font=Courier New]plugins\aot3_linux_port.ini[/font] into [font=Courier New]<GameFolder>\plugins\[/font] (or rename the DLL to [font=Courier New]aot3_linux_port.asi[/font] in [font=Courier New]<GameFolder>\scripts\[/font] for Ultimate ASI Loader).
+3. Launch the game normally through Steam.
+
+[line]
+
 [size=5][b]Uninstallation[/b][/size]
 Run [font=Courier New]./scripts/uninstall.sh[/font] (or delete [font=Courier New]plugins/aot3_linux_port.dll[/font] and [font=Courier New]plugins/aot3_linux_port.ini[/font]). No game files or saves are modified on disk.
 
